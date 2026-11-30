@@ -501,9 +501,6 @@ void ReaderSTEP::readEntityArguments(std::vector<std::pair<std::string, shared_p
     std::mutex mutexEntityIdNotFound;
     int i = 0;
 
-#ifdef _DEBUG
-    std::unordered_set<std::string> setClassesWithAdjustedArguments;
-#endif
 // #define _DEBUG_READ_SEQENTIAL
 #ifdef _DEBUG_READ_SEQENTIAL
     std::for_each(
@@ -584,14 +581,6 @@ void ReaderSTEP::readEntityArguments(std::vector<std::pair<std::string, shared_p
                 while (arguments_decoded.size() < num_expected_arguments) {
                     arguments_decoded.emplace_back("$");
                 }
-#ifdef _DEBUG
-                std::string className = EntityFactory::getStringForClassID(entity->classID());
-                if (setClassesWithAdjustedArguments.find(className) == setClassesWithAdjustedArguments.end()) {
-                    // std::cout << "adjusted number of arguments for entity #" << entity->m_tag << "=" << className <<
-                    // std::endl;
-                    setClassesWithAdjustedArguments.insert(className);
-                }
-#endif
             }
 
             try {
