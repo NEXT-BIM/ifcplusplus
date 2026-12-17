@@ -1122,7 +1122,8 @@ void carve::csg::CSG::makeFaceEdges(carve::csg::EdgeClassification& eclass, deta
 #endif
 #endif
 					// record the edge, with class information.
-					if( v1 > v2 ) {
+					// NEXT-BIM: by creation number, not address (an operand's vertex against one of the intersections')
+					if( carve::serial_less()(v2, v1) ) {
 						std::swap(v1, v2);
 					}
 					eclass[ordered_edge(v1, v2)] = carve::csg::EC2(carve::csg::EDGE_ON, carve::csg::EDGE_ON);
@@ -1176,7 +1177,8 @@ void carve::csg::CSG::makeFaceEdges(carve::csg::EdgeClassification& eclass, deta
 #endif
 #endif
 						// record the edge, with class information.
-						if( v1 > v2 )
+						// NEXT-BIM: by creation number, not address
+						if( carve::serial_less()(v2, v1) )
 						{
 							std::swap(v1, v2);
 						}
