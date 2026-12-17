@@ -69,13 +69,15 @@ namespace carve {
 			// First, hash FaceLoopGroups with one FaceLoop based upon their
 			// minimum vertex pointer - this pointer must be shared between
 			// FaceLoops that this test catches.
+			// NEXT-BIM: the minimum by creation number, not by address: b_map is walked in the order of these keys, which
+			// is the order the faces reach the result
 			for( FLGroupList::iterator i = a_groups.begin(); i != a_groups.end(); ++i ) {
 				if( (*i).face_loops.size() != 1 ) {
 					continue;
 				}
 				FaceLoop* f = (*i).face_loops.head;
 				carve::mesh::Vertex<3>* v =
-					*std::min_element(f->vertices.begin(), f->vertices.end());
+					*std::min_element(f->vertices.begin(), f->vertices.end(), carve::serial_less());
 				a_map[v].push_back(i);
 			}
 
@@ -85,7 +87,7 @@ namespace carve {
 				}
 				FaceLoop* f = (*i).face_loops.head;
 				carve::mesh::Vertex<3>* v =
-					*std::min_element(f->vertices.begin(), f->vertices.end());
+					*std::min_element(f->vertices.begin(), f->vertices.end(), carve::serial_less());
 				if( a_map.find(v) != a_map.end() ) {
 					b_map[v].push_back(i);
 				}
